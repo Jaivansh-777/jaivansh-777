@@ -13,7 +13,7 @@ Full stack developer and BCA student at Shoolini University, working where web d
 
 | Project | What it does | Built with |
 |---|---|---|
-| [VEXOR](https://github.com/Jaivansh-777/VEXOR) | Small language model built from scratch with its own tokenizer and a villain persona; designed to run fully on-device in the browser | PyTorch, Python |
+| [VEXOR](https://github.com/Jaivansh-777/VEXOR) | language model built from scratch with its own tokenizer and a villain persona; designed to run fully on-device in the browser | PyTorch, Python |
 | [CodeForge](https://github.com/Jaivansh-777/codeforge) | Online compiler for 8 languages. Every run is sandboxed in Docker with no network, a non-root user and hard timeouts | Next.js, Express, PostgreSQL, Docker |
 | [Wireshadow](https://github.com/Jaivansh-777/Wireshadow) | Scans your own network for live hosts and open ports, matches services against known CVEs, grades the risk with AI and writes a PDF report | Python, Nmap, SQLite, ReportLab |
 | [Remembr](https://github.com/Jaivansh-777/Remembr) | Memory layer for LLM apps that stores and retrieves relevant context across conversations using semantic search | Next.js, TypeScript, ChromaDB, Firebase |
