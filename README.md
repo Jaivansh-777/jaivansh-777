@@ -4,7 +4,7 @@ Full stack developer and BCA student at Shoolini University, working where web d
 
 ### Right now
 
-- **Building [VEXOR](https://github.com/Jaivansh-777/VEXOR)**, my own small language model written and trained from scratch: a 62M-parameter Llama-style transformer (RoPE, GQA, SwiGLU, own BPE tokenizer) with a menacing AI-overlord personality, small enough to run entirely in the browser
+- **Building [VEXOR](https://github.com/Jaivansh-777/VEXOR)**, my own language model written and trained from scratch: a 62M-parameter Llama-style transformer (RoPE, GQA, SwiGLU, own BPE tokenizer) with a menacing AI-overlord personality, small enough to run entirely in the browser
 - **Open source:**
   - [Rocket.Chat EmbeddedChat](https://github.com/RocketChat/EmbeddedChat): bug fixes in the React chat client ([#1467](https://github.com/RocketChat/EmbeddedChat/pull/1467), [#1468](https://github.com/RocketChat/EmbeddedChat/pull/1468), [#1472](https://github.com/RocketChat/EmbeddedChat/pull/1472))
   - [OWASP Nest](https://github.com/OWASP/Nest): a fix for a server crash in the dashboard permission checks ([#5924](https://github.com/OWASP/Nest/pull/5924)) and reported a NestBot bug ([#5909](https://github.com/OWASP/Nest/issues/5909))
