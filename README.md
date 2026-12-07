@@ -30,7 +30,7 @@
 
 | | |
 |---|---|
-| **OWASP Nest** | [#5924](https://github.com/OWASP/Nest/pull/5924) merged. Dashboard no longer lets in users without a linked GitHub account. |
+| **OWASP Nest** | [#5924](https://github.com/OWASP/Nest/pull/5924) merged. Dashboard no longer lets in users without a linked GitHub account. Also reported a NestBot bug, [#5909](https://github.com/OWASP/Nest/issues/5909). |
 | **Rocket.Chat EmbeddedChat** | [#1467](https://github.com/RocketChat/EmbeddedChat/pull/1467), [#1468](https://github.com/RocketChat/EmbeddedChat/pull/1468), [#1472](https://github.com/RocketChat/EmbeddedChat/pull/1472) under review. Thread report crash, duplicate date dividers, modals losing typed input. |
 
 ### Behind the scenes
