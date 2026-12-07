@@ -3,9 +3,9 @@
 </a>
 
 <p align="center">
-  <a href="https://jaivansh-portfolio.vercel.app"><b>Portfolio</b></a> &nbsp;/&nbsp;
-  <a href="https://www.linkedin.com/in/jaivansh"><b>LinkedIn</b></a> &nbsp;/&nbsp;
-  <a href="mailto:jaivansh777@gmail.com"><b>Email</b></a>
+  <a href="https://jaivansh-portfolio.vercel.app"><img src="assets/link-portfolio.svg" height="84" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/jaivansh"><img src="assets/link-linkedin.svg" height="84" alt="LinkedIn"></a>
+  <a href="mailto:jaivansh777@gmail.com"><img src="assets/link-email.svg" height="84" alt="Email"></a>
 </p>
 
 <br>

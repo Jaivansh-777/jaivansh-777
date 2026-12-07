@@ -551,6 +551,43 @@ def portfolio():
     (OUT / "portfolio.svg").write_text(doc(W, H, "\n".join(body), css, dots=True))
 
 
+# ---------------------------------------------------------------- LINK STICKERS
+def link_stickers():
+    """Three die-cut sticker buttons (Portfolio / LinkedIn / Email), one SVG each so each can link."""
+    W, H = 300, 120
+    globe = (f'<circle r="15" fill="none" stroke="#fff" stroke-width="3"/>'
+             f'<ellipse rx="6.5" ry="15" fill="none" stroke="#fff" stroke-width="2.5"/>'
+             f'<path d="M-15 0 H15 M-12 -8 H12 M-12 8 H12" stroke="#fff" stroke-width="2.2"/>')
+    inbox = (f'<rect x="-16" y="-16" width="32" height="32" rx="6" fill="#fff"/>'
+             f'<rect x="-10" y="-3" width="5" height="13" fill="{COBALT}"/><circle cx="-7.5" cy="-8.5" r="3" fill="{COBALT}"/>'
+             f'<path d="M0 -3 h4.6 v2 c1.2 -1.8 3 -2.6 5 -2.6 c3.6 0 4.4 2.4 4.4 5.6 v8 h-5 v-7 c0 -1.6 -.4 -2.8 -2 -2.8 c-1.8 0 -2.4 1.3 -2.4 3 v6.8 h-4.6Z" fill="{COBALT}"/>')
+    env = (f'<rect x="-17" y="-12" width="34" height="24" rx="3" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+           f'<path d="M-15 -10 L0 2 L15 -10" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>')
+    items = [("portfolio", "PORTFOLIO", TOMATO, "#fff", globe, -3, "spinslow"),
+             ("linkedin", "LINKEDIN", COBALT, "#fff", inbox, 2, "bob"),
+             ("email", "EMAIL", BUTTER, INK, env, -2, "wig")]
+    css = BASE_CSS + """
+.spinslow{animation:spin 8s linear infinite}
+.pop,.lift{transform-box:fill-box;transform-origin:center}
+.lift{animation:lift 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes lift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(1deg)}}
+"""
+    for i, (name, label, fill, fg, icon, rot, icls) in enumerate(items):
+        lw = ANTON.width(label, 34, 0.03)
+        bw = lw + 136
+        W = int(bw + 44)
+        x0 = (W - bw) / 2
+        body = (f'<g filter="url(#sh)"><rect x="{ntos(x0-6)}" y="18" width="{ntos(bw+12)}" height="84" rx="42" fill="#fff"/></g>'
+                f'<rect x="{ntos(x0)}" y="24" width="{ntos(bw)}" height="72" rx="36" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+                f'<g transform="translate({ntos(x0+44)},60)"><g class="{icls}">{icon}</g></g>'
+                + ANTON.text(label, 34, x0 + 80, 74, tracking=0.03, fill=fg)
+                + f'<path d="M{ntos(x0+bw-24)} 60 h-16 m7 -7 l7 7 l-7 7" fill="none" stroke="{fg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+               f'<defs>{SHADOW}</defs><style>{css}</style>'
+               f'<g transform="rotate({rot} {W/2} {H/2})"><g class="pop" style="--d:{0.1 + i*0.15}s"><g class="lift" style="--d:{i*0.5}s">{body}</g></g></g></svg>')
+        (OUT / f"link-{name}.svg").write_text(svg)
+
+
 if __name__ == "__main__":
     for old in OUT.glob("*.svg"):
         old.unlink()
@@ -560,5 +597,6 @@ if __name__ == "__main__":
     stack()
     seclab()
     portfolio()
+    link_stickers()
     for p in sorted(OUT.glob("*.svg")):
         print(p.name, p.stat().st_size // 1024, "KB")

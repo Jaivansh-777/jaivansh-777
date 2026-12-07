@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="120" viewBox="0 0 318 120"><defs>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+  <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1d1814" flood-opacity=".32"/>
+</filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0"/>
+</filter>
+</defs><style>
+.slap{animation:slap .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0s)}
+@keyframes slap{0%{opacity:0;transform:scale(2.4) rotate(14deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+.pop{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.up{animation:up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.spin{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wig{animation:wig 2.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.05)}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bob{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s ease forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.out{opacity:0;animation:fadein .01s linear both;animation-delay:var(--d)}
+@keyframes fadein{to{opacity:1}}
+@keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.spinslow{animation:spin 8s linear infinite}
+.pop,.lift{transform-box:fill-box;transform-origin:center}
+.lift{animation:lift 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes lift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(1deg)}}
+</style><g transform="rotate(-3 159.0 60.0)"><g class="pop" style="--d:0.1s"><g class="lift" style="--d:0.0s"><g filter="url(#sh)"><rect x="15.9" y="18" width="286.2" height="84" rx="42" fill="#fff"/></g><rect x="21.9" y="24" width="274.2" height="72" rx="36" fill="#ee4a26" stroke="#1d1814" stroke-width="3"/><g transform="translate(65.9,60)"><g class="spinslow"><circle r="15" fill="none" stroke="#fff" stroke-width="3"/><ellipse rx="6.5" ry="15" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M-15 0 H15 M-12 -8 H12 M-12 8 H12" stroke="#fff" stroke-width="2.2"/></g></g><path d="M103.2 74V44.8H110.9Q113.3 44.8 114.7 45.9Q116.2 46.9 116.8 48.9Q117.4 50.9 117.4 53.7Q117.4 56.3 116.9 58.3Q116.4 60.3 115 61.3Q113.7 62.4 111.3 62.4H108.9V74ZM108.9 57.2H109.2Q110.9 57.2 111.2 56.3Q111.6 55.4 111.6 53.6Q111.6 51.9 111.2 51Q110.9 50.1 109.6 50.1H108.9ZM127.2 74.3Q123.7 74.3 121.9 72.1Q120 70 120 66V52.2Q120 48.4 121.8 46.5Q123.7 44.5 127.2 44.5Q130.8 44.5 132.6 46.5Q134.4 48.4 134.4 52.2V66Q134.4 70 132.6 72.1Q130.7 74.3 127.2 74.3ZM127.3 68.9Q128.6 68.9 128.6 66.3V52.1Q128.6 49.9 127.3 49.9Q125.8 49.9 125.8 52.1V66.3Q125.8 67.7 126.2 68.3Q126.5 68.9 127.3 68.9ZM137.8 74V44.8H146.8Q149 44.8 150.2 45.8Q151.3 46.8 151.7 48.7Q152.1 50.5 152.1 53Q152.1 55.4 151.5 56.8Q150.9 58.2 149.2 58.8Q150.6 59 151.1 60.1Q151.7 61.2 151.7 62.9V74H145.9V62.6Q145.9 61.3 145.4 61Q144.9 60.7 143.7 60.7V74ZM143.7 55.6H145.2Q146.4 55.6 146.4 53Q146.4 51.3 146.1 50.7Q145.8 50.2 145.1 50.2H143.7ZM157.5 74V50.4H154.1V44.8H166.8V50.4H163.4V74ZM169.5 74V44.8H181.2V50.5H175.4V55.1H180.9V60.8H175.4V74ZM191 74.3Q187.5 74.3 185.7 72.1Q183.8 70 183.8 66V52.2Q183.8 48.4 185.7 46.5Q187.5 44.5 191 44.5Q194.6 44.5 196.4 46.5Q198.3 48.4 198.3 52.2V66Q198.3 70 196.4 72.1Q194.5 74.3 191 74.3ZM191.1 68.9Q192.4 68.9 192.4 66.3V52.1Q192.4 49.9 191.1 49.9Q189.7 49.9 189.7 52.1V66.3Q189.7 67.7 190 68.3Q190.3 68.9 191.1 68.9ZM201.6 74V44.8H207.5V69H213.5V74ZM215.9 74V44.8H221.5V74ZM231.9 74.3Q228.4 74.3 226.5 72.1Q224.7 70 224.7 66V52.2Q224.7 48.4 226.5 46.5Q228.3 44.5 231.9 44.5Q235.4 44.5 237.2 46.5Q239.1 48.4 239.1 52.2V66Q239.1 70 237.2 72.1Q235.4 74.3 231.9 74.3ZM231.9 68.9Q233.2 68.9 233.2 66.3V52.1Q233.2 49.9 231.9 49.9Q230.5 49.9 230.5 52.1V66.3Q230.5 67.7 230.8 68.3Q231.1 68.9 231.9 68.9Z" fill="#fff"/><path d="M272.1 60 h-16 m7 -7 l7 7 l-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>
