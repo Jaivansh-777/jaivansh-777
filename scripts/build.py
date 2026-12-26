@@ -208,6 +208,7 @@ def typed(line_id, x, y, text, size, color, start, per=0.045):
 
 # ---------------------------------------------------------------- HERO
 def hero():
+    """Same flat tomato, butter sparkles and ink outlines as the anime profile picture."""
     W, H = 1280, 700
     css = """
 .drop{transform-box:fill-box;transform-origin:50% 100%;animation:drop .8s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
@@ -218,16 +219,36 @@ def hero():
 .bar{animation:type 2.4s cubic-bezier(.6,0,.3,1) both}
 .glow{animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{opacity:.35}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes twinkle{50%{transform:scale(.55) rotate(20deg)}}
+.rays{transform-origin:1000px 300px;animation:spin 90s linear infinite}
 """
     body = []
+    # slow sun rays behind the terminal
+    rays = []
+    for i in range(18):
+        a, b = math.radians(i * 20), math.radians(i * 20 + 9)
+        rays.append(f"M1000 300 L{ntos(1000+1100*math.cos(a))} {ntos(300+1100*math.sin(a))} "
+                    f"L{ntos(1000+1100*math.cos(b))} {ntos(300+1100*math.sin(b))}Z")
+    body.append(f'<path class="rays" d="{" ".join(rays)}" fill="{TOMATO_DEEP}" opacity=".2"/>')
+
+    # butter shapes, taken from the avatar background
+    def spark(x, y, r, d):
+        k = r * 0.16
+        return (f'<g transform="translate({x},{y})"><path class="twinkle" style="--d:{d}s" fill="{BUTTER}" '
+                f'd="M0 {-r} Q{k} {-k} {r*.7} 0 Q{k} {k} 0 {r} Q{-k} {k} {-r*.7} 0 Q{-k} {-k} 0 {-r}Z"/></g>')
+    body += [spark(700, 150, 26, 0), spark(610, 80, 16, 1.5), spark(724, 540, 30, 2.0), spark(880, 652, 18, 0.5)]
+    body.append(f'<circle class="bob" cx="846" cy="560" r="17" fill="none" stroke="{BUTTER}" stroke-width="7"/>')
+    body.append(f'<g fill="{BUTTER}"><circle cx="736" cy="236" r="7"/><circle cx="784" cy="610" r="6"/><circle cx="742" cy="66" r="6"/></g>')
+
     # header: logo sticker + label
     logo = (f'<g filter="url(#sh)"><rect x="-44" y="-34" width="88" height="68" rx="12" fill="#fff"/></g>'
-            f'<rect x="-40" y="-30" width="80" height="60" rx="9" fill="{TOMATO}"/>'
-            + ANTON.text("JAI", 24, -30, -4, fill="#fff") + ANTON.text("VANSH.", 24, -30, 21, fill="#fff"))
+            f'<rect x="-40" y="-30" width="80" height="60" rx="9" fill="{INK}"/>'
+            + ANTON.text("JAI", 24, -30, -4, fill="#fff") + ANTON.text("VANSH.", 24, -30, 21, fill=BUTTER))
     body.append(place(84, 66, -7, logo, d=0.05))
     body.append(f'<path d="M150 42 v50" stroke="{INK}" stroke-width="2" stroke-dasharray="2 4"/>')
     body.append(COND.text("WEB  /  AI  /  SECURITY", 15, 168, 62, tracking=0.05, fill=INK))
-    body.append(COND.text("BCA, SHOOLINI UNIVERSITY", 15, 168, 84, tracking=0.05, fill=INK2))
+    body.append(COND.text("BCA, SHOOLINI UNIVERSITY", 15, 168, 84, tracking=0.05, fill=INK))
 
     # "PULL ME" hanging tag
     tag = (f'<g class="swing"><path d="M0 0 V22" stroke="{INK}" stroke-width="2"/>'
@@ -235,20 +256,21 @@ def hero():
            f'<path d="M-50 34 H50" stroke="{INK}" stroke-width="2" stroke-dasharray="2 4"/>'
            + ANTON.text("PULL ME", 30, 0, 80, anchor="middle", fill=INK) + "</g>")
     body.append(f'<g transform="translate({W-120},0)">{tag}</g>')
-    body.append(f'<g class="up" style="--d:4.2s">{HAND.text("yes, this is a README.", 21, W - 205, 60, anchor="end", fill=INK2)}</g>')
+    body.append(f'<g class="up" style="--d:4.2s">{HAND.text("yes, this is a README.", 21, W - 205, 60, anchor="end", fill=INK)}</g>')
 
     # FULL-STACK DEVELOPER + hand underline
-    body.append(f'<g class="up" style="--d:.1s">{ANTON.text("FULL-STACK DEVELOPER", 62, 48, 196, fill=COBALT)}</g>')
-    body.append(f'<path class="draw" style="--len:700;--d:.9s" d="M40 214 C200 206 420 208 640 202" fill="none" stroke="{TOMATO}" stroke-width="4" stroke-linecap="round"/>')
+    body.append(f'<g class="up" style="--d:.1s">{ANTON.text("FULL-STACK DEVELOPER", 62, 48, 196, fill=BUTTER)}</g>')
+    body.append(f'<path class="draw" style="--len:700;--d:.9s" d="M40 214 C200 206 420 208 640 202" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
 
     # JAIVANSH letters drop in, SHIPS. slaps
     size = min(660 / ANTON.width("JAIVANSH", 1), 230)
-    body.append(f'<g fill="{TOMATO}">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
+    body.append(f'<g fill="{INK}" transform="translate(7,8)">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
+    body.append(f'<g fill="{PAPER}">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
     body.append(f'<g class="ship">{ANTON.text("SHIPS.", 150, 340, 622, fill=INK)}</g>')
 
     # handwriting + arrow
-    body.append(f'<g class="up" style="--d:1.6s">{HAND.text("real code. real PRs.", 22, 48, 500, fill=INK2)}'
-                f'{HAND.text("scroll for receipts.", 22, 60, 528, fill=INK2)}</g>')
+    body.append(f'<g class="up" style="--d:1.6s">{HAND.text("real code. real PRs.", 22, 48, 500, fill=INK)}'
+                f'{HAND.text("scroll for receipts.", 22, 60, 528, fill=INK)}</g>')
 
     # MERGED stamp
     body.append(place(190, 618, -10, circle_sticker(66, COBALT, "OWASP NEST * MERGED * DEC 2026 * ", "#5924", "MERGED", big_size=38), d=1.45))
@@ -309,7 +331,7 @@ def hero():
              + ANTON.text("INTERNSHIPS", 20, 0, 32, anchor="middle", fill=INK))
     body.append(place(1020, 604, -8, f'<g class="wig">{burst}</g>', d=2.0))
 
-    (OUT / "hero.svg").write_text(doc(W, H, "\n".join(body), css, dots=True))
+    (OUT / "hero.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
 
 
 # ---------------------------------------------------------------- PROJECT CARDS
