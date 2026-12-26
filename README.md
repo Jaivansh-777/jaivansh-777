@@ -1,5 +1,5 @@
 <a href="https://jaivansh-portfolio.vercel.app">
-  <img src="assets/hero.svg" width="100%" alt="JAIVANSH SHIPS. Full-stack developer working across web, AI and security. Open to remote internships.">
+  <img src="assets/hero-anime.svg" width="100%" alt="JAIVANSH SHIPS. Full-stack developer working across web, AI and security. Open to remote internships.">
 </a>
 
 <p align="center">

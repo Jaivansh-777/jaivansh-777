@@ -331,7 +331,7 @@ def hero():
              + ANTON.text("INTERNSHIPS", 20, 0, 32, anchor="middle", fill=INK))
     body.append(place(1020, 604, -8, f'<g class="wig">{burst}</g>', d=2.0))
 
-    (OUT / "hero.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
+    (OUT / "hero-anime.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
 
 
 # ---------------------------------------------------------------- PROJECT CARDS
