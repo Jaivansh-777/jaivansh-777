@@ -37,7 +37,7 @@
 
 <img src="assets/stack.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Python, PyTorch, LLM APIs, RAG, ChromaDB, Docker, Nmap, Burp Suite">
 
-<img src="assets/seclab.svg" width="100%" alt="Security lab: Bettercap MITM lab on my own network, Scapy firewall, JS bundle recon, HackerOne report rated 9.3">
+<img src="assets/seclab.svg" width="100%" alt="Bug bounty hunter, 2 years. Security lab: Bettercap MITM lab on my own network, Scapy firewall, JS bundle recon, HackerOne report rated 9.3">
 
 <a href="https://jaivansh-portfolio.vercel.app">
   <img src="assets/portfolio.svg" width="100%" alt="See the portfolio: jaivansh-portfolio.vercel.app">

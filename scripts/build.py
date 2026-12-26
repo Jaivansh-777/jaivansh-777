@@ -557,10 +557,10 @@ def stack():
 # ---------------------------------------------------------------- SECURITY LAB
 def seclab():
     W, H = 1280, 380
-    body = [COND.text("OFF THE CLOCK  /  SECURITY LAB", 15, 48, 60, tracking=0.08, fill="#8a8178"),
+    body = [COND.text("BUG BOUNTY HUNTER  /  2 YEARS", 15, 48, 60, tracking=0.08, fill="#8a8178"),
             ANTON.text("I BREAK THINGS", 64, 48, 136, fill="#f6f1e8"),
             ANTON.text("ON PURPOSE.", 64, 48, 204, fill=TOMATO),
-            SANS.text("Labs on my own network and machines.", 17, 48, 248, fill="#b9b0a5"),
+            SANS.text("2 years of bug bounty hunting, plus labs on my own network.", 17, 48, 248, fill="#b9b0a5"),
             SANS.text("Reported what I found. Broke nothing that wasn't mine.", 17, 48, 274, fill="#b9b0a5")]
     lines = [
         ("bettercap -iface wlan0", "dns.spoof on my own LAN, MITM lab"),
