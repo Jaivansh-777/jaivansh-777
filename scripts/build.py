@@ -12,20 +12,19 @@ from fontTools.pens.transformPen import TransformPen
 
 HERE = Path(__file__).resolve().parent
 FONTS = HERE / "fonts"
-OUT = HERE.parent / "assets"
+OUT = HERE.parent / "assets" / "pop"
 OUT.mkdir(exist_ok=True)
 
 # palette (sRGB approximations of the portfolio's OKLCH tokens)
-PAPER = "#fdfcf8"
 INK = "#1d1814"
 INK2 = "#4a443e"
 MUTED = "#7a736b"
 TOMATO = "#ee4a26"
 TOMATO_DEEP = "#c23514"
-TOMATO_SOFT = "#fde8df"
 COBALT = "#2443c9"
 BUTTER = "#f7e690"
-TAPE = "#ebe2cc"
+AMBER = "#f2a04e"
+TAPE = "#e3a94f"
 TERM = "#16130f"
 GREEN = "#4fd18b"
 
@@ -137,8 +136,8 @@ SHADOW = f"""
 DOTS = '<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#d9d2c4"/></pattern>'
 
 
-def doc(w, h, body, css="", defs="", bg=PAPER, radius=28, dots=False):
-    """A rounded paper sheet with an ink keyline, so it reads on light and dark GitHub."""
+def doc(w, h, body, css="", defs="", bg=TOMATO, radius=28, dots=False):
+    """A rounded colour sheet with an ink keyline, so it reads on light and dark GitHub."""
     grid = f'<rect width="{w}" height="{h}" fill="url(#dots)" opacity=".7"/>' if dots else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <defs>{SHADOW}{DOTS}{defs}
@@ -177,10 +176,10 @@ def star_path(n, r1, r2):
     return "M" + " L".join(pts) + "Z"
 
 
-def circle_sticker(r, fill, ring_text, big, small, fg="#fff", big_size=None):
+def circle_sticker(r, fill, ring_text, big, small, fg=BUTTER, big_size=None, edge=BUTTER):
     big_size = big_size or r * 0.62
     return f"""
-<g filter="url(#sh)"><circle r="{r+6}" fill="#fff"/></g>
+<g filter="url(#sh)"><circle r="{r+6}" fill="{edge}"/></g>
 <circle r="{r}" fill="{fill}"/>
 <circle r="{r*0.64}" fill="none" stroke="{fg}" stroke-opacity=".5" stroke-dasharray="2 5" stroke-width="1.5"/>
 <g class="spin">{COND.ring(ring_text, r*0.15, r*0.80, fill=fg)}</g>
@@ -242,9 +241,9 @@ def hero():
     body.append(f'<g fill="{BUTTER}"><circle cx="736" cy="236" r="7"/><circle cx="784" cy="610" r="6"/><circle cx="742" cy="66" r="6"/></g>')
 
     # header: logo sticker + label
-    logo = (f'<g filter="url(#sh)"><rect x="-44" y="-34" width="88" height="68" rx="12" fill="#fff"/></g>'
+    logo = (f'<g filter="url(#sh)"><rect x="-44" y="-34" width="88" height="68" rx="12" fill="{BUTTER}"/></g>'
             f'<rect x="-40" y="-30" width="80" height="60" rx="9" fill="{INK}"/>'
-            + ANTON.text("JAI", 24, -30, -4, fill="#fff") + ANTON.text("VANSH.", 24, -30, 21, fill=BUTTER))
+            + ANTON.text("JAI", 24, -30, -4, fill=BUTTER) + ANTON.text("VANSH.", 24, -30, 21, fill=BUTTER))
     body.append(place(84, 66, -7, logo, d=0.05))
     body.append(f'<path d="M150 42 v50" stroke="{INK}" stroke-width="2" stroke-dasharray="2 4"/>')
     body.append(COND.text("WEB  /  AI  /  SECURITY", 15, 168, 62, tracking=0.05, fill=INK))
@@ -259,13 +258,13 @@ def hero():
     body.append(f'<g class="up" style="--d:4.2s">{HAND.text("yes, this is a README.", 21, W - 205, 60, anchor="end", fill=INK)}</g>')
 
     # FULL-STACK DEVELOPER + hand underline
-    body.append(f'<g class="up" style="--d:.1s">{ANTON.text("FULL-STACK DEVELOPER", 62, 48, 196, fill=BUTTER)}</g>')
-    body.append(f'<path class="draw" style="--len:700;--d:.9s" d="M40 214 C200 206 420 208 640 202" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
+    body.append(f'<g class="up" style="--d:.1s">{ANTON.text("FULL-STACK DEVELOPER", 62, 48, 196, fill=INK)}</g>')
+    body.append(f'<path class="draw" style="--len:700;--d:.9s" d="M40 214 C200 206 420 208 640 202" fill="none" stroke="{BUTTER}" stroke-width="5" stroke-linecap="round"/>')
 
     # JAIVANSH letters drop in, SHIPS. slaps
     size = min(660 / ANTON.width("JAIVANSH", 1), 230)
     body.append(f'<g fill="{INK}" transform="translate(7,8)">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
-    body.append(f'<g fill="{PAPER}">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
+    body.append(f'<g fill="{BUTTER}">{ANTON.letters("JAIVANSH", size, 44, 446, cls="drop")}</g>')
     body.append(f'<g class="ship">{ANTON.text("SHIPS.", 150, 340, 622, fill=INK)}</g>')
 
     # handwriting + arrow
@@ -277,7 +276,7 @@ def hero():
 
     # terminal sticker
     tw, th = 470, 318
-    term = [f'<g filter="url(#sh)"><rect x="-8" y="-8" width="{tw+16}" height="{th+16}" rx="18" fill="#fff"/></g>',
+    term = [f'<g filter="url(#sh)"><rect x="-8" y="-8" width="{tw+16}" height="{th+16}" rx="18" fill="{BUTTER}"/></g>',
             f'<rect width="{tw}" height="{th}" rx="12" fill="{TERM}"/>',
             f'<rect width="{tw}" height="34" rx="12" fill="#2a2520"/><rect y="20" width="{tw}" height="14" fill="#2a2520"/>']
     for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
@@ -288,7 +287,7 @@ def hero():
     lines = []
 
     def cmd(text, start):
-        s, e = typed(f"h{st['n']}", lx + 18, st["ly"], text, fs, "#f6f1e8", start)
+        s, e = typed(f"h{st['n']}", lx + 18, st["ly"], text, fs, BUTTER, start)
         st["n"] += 1
         lines.append(MONO.text(">", fs, lx, st["ly"], fill=TOMATO) + s)
         st["ly"] += gap
@@ -302,7 +301,7 @@ def hero():
     out("jaivansh  //  full-stack, ai, security", BUTTER, t + 0.2)
     t = cmd("cat open-source.log", t + 0.5)
     txt = "OWASP/Nest #5924            merged"
-    out(txt, "#f6f1e8", t + 0.2, check(lx + MONO.width(txt, fs) + 10, st["ly"] - 14, 12))
+    out(txt, BUTTER, t + 0.2, check(lx + MONO.width(txt, fs) + 10, st["ly"] - 14, 12))
     out("RocketChat #1467 #1468 #1472  review", "#b9b0a5", t + 0.35)
     t = cmd("python train.py --model vexor", t + 0.5)
     by = st["ly"] - 12
@@ -313,18 +312,18 @@ def hero():
     t = cmd("open ./portfolio", t + 2.9)
     out("-> jaivansh-portfolio.vercel.app", "#8fb0ff", t + 0.2)
     lines.append(f'<g class="out" style="--d:{t+0.4:.2f}s">{MONO.text(">", fs, lx, st["ly"], fill=TOMATO)}'
-                 f'<rect class="blink" x="{lx+18}" y="{st["ly"]-13}" width="9" height="17" fill="#f6f1e8"/></g>')
+                 f'<rect class="blink" x="{lx+18}" y="{st["ly"]-13}" width="9" height="17" fill="{BUTTER}"/></g>')
     term += lines
     term.append(f'<g transform="translate({tw/2},-4)">{tape(120, 30, -4)}</g>')
     body.append(place(772, 132, 3, "".join(term), cls="pop", d=0.6))
 
     # VEXOR eye sticker + starburst
-    vx = (f'<g filter="url(#sh)"><circle r="64" fill="#fff"/></g><circle r="58" fill="{INK}"/>'
-          f'<circle class="glow" r="13" cy="-18" fill="{TOMATO}"/><circle r="5" cy="-18" fill="#fff"/>'
-          + ANTON.text("VEXOR", 24, 0, 20, anchor="middle", fill="#fff")
+    vx = (f'<g filter="url(#sh)"><circle r="64" fill="{BUTTER}"/></g><circle r="58" fill="{INK}"/>'
+          f'<circle class="glow" r="13" cy="-18" fill="{TOMATO}"/><circle r="5" cy="-18" fill="{BUTTER}"/>'
+          + ANTON.text("VEXOR", 24, 0, 20, anchor="middle", fill=BUTTER)
           + COND.text("62M PARAMS", 10, 0, 37, tracking=0.08, anchor="middle", fill=BUTTER))
     body.append(place(1196, 556, 8, f'<g class="bob">{vx}</g>', d=2.2))
-    burst = (f'<g filter="url(#sh)"><path d="{star_path(14, 82, 66)}" fill="#fff" transform="scale(1.07)"/></g>'
+    burst = (f'<g filter="url(#sh)"><path d="{star_path(14, 82, 66)}" fill="{INK}" transform="scale(1.07)"/></g>'
              f'<path d="{star_path(14, 82, 66)}" fill="{BUTTER}"/>'
              + ANTON.text("OPEN TO", 20, 0, -14, anchor="middle", fill=INK)
              + ANTON.text("REMOTE", 20, 0, 9, anchor="middle", fill=INK)
@@ -364,7 +363,7 @@ def cards():
     def P(i, v):
         return gx + i / 10 * gw, gy + (6.6 - v) / (6.6 - 3.8) * gh
     d = "M" + " L".join(f"{ntos(P(i, v)[0])},{ntos(P(i, v)[1])}" for i, v in pts)
-    grid = "".join(f'<path d="M{gx} {ntos(gy + k*gh/4)} H{gx+gw}" stroke="#fff" stroke-opacity=".08"/>' for k in range(5))
+    grid = "".join(f'<path d="M{gx} {ntos(gy + k*gh/4)} H{gx+gw}" stroke="{BUTTER}" stroke-opacity=".08"/>' for k in range(5))
     ex, ey = P(10, 4.04)
     art = (grid + MONO.text("val loss / pilot run", 11, gx, gy - 14, fill="#a59c92")
            + f'<path class="curve" d="{d}" fill="none" stroke="{TOMATO}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -374,7 +373,7 @@ def cards():
            + MONO.text("<|vexor|>", 13, 36, 88, fill=TOMATO))
     t = 0.6
     for i, ln in enumerate(["I am not your", "assistant. I am", "what your code", "fears at 3am."]):
-        s, t = typed(f"v{i}", 36, 120 + i * 26, ln, 19, "#f6f1e8", t, per=0.06)
+        s, t = typed(f"v{i}", 36, 120 + i * 26, ln, 19, BUTTER, t, per=0.06)
         art += s
     art += f'<rect class="blink" x="36" y="{120 + 4*26 - 16}" width="10" height="20" fill="{TOMATO}"/>'
     css = """
@@ -385,30 +384,30 @@ def cards():
 """
     card("vexor", num="01", kind="AI / ML", title="VEXOR",
          desc=["A 62M-parameter language model, written and", "trained from scratch. Own tokenizer. Bad attitude."],
-         tags=["PYTORCH", "LLAMA-STYLE", "16K BPE", "GQA + ROPE"], bg=INK, fg="#f6f1e8", accent=TOMATO, label_fg="#fff",
-         art=art, css=css, tag_fill="#f6f1e8", tag_fg=INK)
+         tags=["PYTORCH", "LLAMA-STYLE", "16K BPE", "GQA + ROPE"], bg=INK, fg=BUTTER, accent=TOMATO, label_fg=BUTTER,
+         art=art, css=css, tag_fill=BUTTER, tag_fg=INK)
 
     # CodeForge: editor + sandbox run
     art = f"""
 <g transform="translate(308,48) rotate(2)">
-<g filter="url(#sh)"><rect x="-6" y="-6" width="302" height="190" rx="14" fill="#fff"/></g>
+<g filter="url(#sh)"><rect x="-6" y="-6" width="302" height="190" rx="14" fill="{TOMATO}"/></g>
 <rect width="290" height="178" rx="10" fill="{TERM}"/>
 {MONO.text("main.py", 12, 16, 24, fill="#9b9188")}
 <g class="run"><rect x="204" y="9" width="72" height="22" rx="11" fill="{GREEN}"/>{COND.text("RUN", 12, 240, 25, anchor="middle", tracking=.08, fill=INK)}</g>
-{MONO.text("def", 14, 16, 62, fill="#ff8a65")}{MONO.text(" hello():", 14, 16 + MONO.width("def", 14), 62, fill="#f6f1e8")}
+{MONO.text("def", 14, 16, 62, fill="#ff8a65")}{MONO.text(" hello():", 14, 16 + MONO.width("def", 14), 62, fill=BUTTER)}
 {MONO.text("  return", 14, 16, 84, fill="#ff8a65")}{MONO.text(' "hi"', 14, 16 + MONO.width("  return", 14), 84, fill=BUTTER)}
-<path d="M0 98 H290" stroke="#fff" stroke-opacity=".12"/>
+<path d="M0 98 H290" stroke="{BUTTER}" stroke-opacity=".12"/>
 <g class="o1">{MONO.text("docker run --network none", 12, 16, 120, fill="#9b9188")}</g>
 <g class="o2">{MONO.text("  --user sandbox --timeout", 12, 16, 138, fill="#9b9188")}</g>
-<g class="o3">{MONO.text("hi", 14, 16, 162, fill="#f6f1e8")}{check(42, 149, 12)}{MONO.text("exit 0  0.4s", 12, 64, 162, fill=GREEN)}</g>
+<g class="o3">{MONO.text("hi", 14, 16, 162, fill=BUTTER)}{check(42, 149, 12)}{MONO.text("exit 0  0.4s", 12, 64, 162, fill=GREEN)}</g>
 </g>
 """
     for i, lg in enumerate(["PY", "C++", "JAVA", "GO", "JS", "C", "RUST", "PHP"]):
         x, y = 62 + (i % 4) * 58, 100 + (i // 4) * 62
-        fill = [TOMATO, COBALT, INK, "#fff"][i % 4]
+        fill = [TOMATO, COBALT, INK, AMBER][i % 4]
         art += place(x, y, (-6, 5, -3, 7, 4, -7, 6, -2)[i],
                      f'<circle r="25" fill="{fill}" stroke="{INK}" stroke-width="2.5"/>'
-                     + COND.text(lg, 12 if len(lg) > 2 else 15, 0, 5, anchor="middle", fill=INK if fill == "#fff" else "#fff"),
+                     + COND.text(lg, 12 if len(lg) > 2 else 15, 0, 5, anchor="middle", fill=INK if fill == AMBER else BUTTER),
                      cls="pop", d=0.3 + i * 0.07)
     css = """
 .run{animation:press 4s ease-in-out infinite;transform-origin:240px 20px}
@@ -426,10 +425,10 @@ def cards():
     # Wireshadow: radar + port table
     art = f"""
 <g transform="translate(160,172)">
-<circle r="104" fill="none" stroke="#fff" stroke-opacity=".3"/><circle r="68" fill="none" stroke="#fff" stroke-opacity=".3"/><circle r="32" fill="none" stroke="#fff" stroke-opacity=".3"/>
-<path d="M-104 0 H104 M0 -104 V104" stroke="#fff" stroke-opacity=".2"/>
-<g class="spin3"><path d="M0 0 L0 -104 A104 104 0 0 1 73.5 -73.5Z" fill="#fff" fill-opacity=".25"/><path d="M0 0 L0 -104" stroke="#fff" stroke-width="2"/></g>
-<circle class="b1" cx="44" cy="-50" r="5" fill="#fff"/><circle class="b2" cx="-58" cy="30" r="5" fill="#fff"/><circle class="b3" cx="66" cy="56" r="7" fill="{TOMATO}"/>
+<circle r="104" fill="none" stroke="{BUTTER}" stroke-opacity=".3"/><circle r="68" fill="none" stroke="{BUTTER}" stroke-opacity=".3"/><circle r="32" fill="none" stroke="{BUTTER}" stroke-opacity=".3"/>
+<path d="M-104 0 H104 M0 -104 V104" stroke="{BUTTER}" stroke-opacity=".2"/>
+<g class="spin3"><path d="M0 0 L0 -104 A104 104 0 0 1 73.5 -73.5Z" fill="{BUTTER}" fill-opacity=".25"/><path d="M0 0 L0 -104" stroke="{BUTTER}" stroke-width="2"/></g>
+<circle class="b1" cx="44" cy="-50" r="5" fill="{BUTTER}"/><circle class="b2" cx="-58" cy="30" r="5" fill="{BUTTER}"/><circle class="b3" cx="66" cy="56" r="7" fill="{TOMATO}"/>
 </g>
 """
     rows = [("22/tcp", "ssh", "low"), ("80/tcp", "http", "low"), ("443/tcp", "https", "low"), ("3306/tcp", "mysql", "cve  high")]
@@ -437,9 +436,9 @@ def cards():
         y = 98 + i * 40
         hot = i == 3
         art += (f'<g class="up" style="--d:{0.5 + i*0.45:.2f}s">'
-                f'<rect x="300" y="{y-22}" width="300" height="32" rx="6" fill="#fff" fill-opacity="{1 if hot else .16}"/>'
-                + MONO.text(p, 14, 314, y, fill=INK if hot else "#fff") + MONO.text(s, 14, 410, y, fill=INK if hot else "#fff")
-                + COND.text(risk.upper(), 12, 586, y - 1, anchor="end", tracking=0.06, fill=TOMATO if hot else "#cdd6ff") + "</g>")
+                f'<rect x="300" y="{y-22}" width="300" height="32" rx="6" fill="{BUTTER}" fill-opacity="{1 if hot else .16}"/>'
+                + MONO.text(p, 14, 314, y, fill=INK if hot else BUTTER) + MONO.text(s, 14, 410, y, fill=INK if hot else BUTTER)
+                + COND.text(risk.upper(), 12, 586, y - 1, anchor="end", tracking=0.06, fill=TOMATO_DEEP if hot else BUTTER) + "</g>")
     css = """
 .spin3{animation:spin 3s linear infinite}
 .b1,.b2,.b3{animation:blip 3s ease-out infinite}.b2{animation-delay:1.2s}.b3{animation-delay:2s}
@@ -447,19 +446,19 @@ def cards():
 """
     card("wireshadow", num="03", kind="SECURITY", title="WIRESHADOW",
          desc=["Scans your own network, matches open services to", "known CVEs, grades the risk with AI, writes the PDF."],
-         tags=["PYTHON", "NMAP", "CVE MATCHING", "AI RISK"], bg=COBALT, fg="#fff", accent=BUTTER, label_fg=INK,
-         art=art, css=css, tag_fill="#fff", tag_fg=COBALT)
+         tags=["PYTHON", "NMAP", "CVE MATCHING", "AI RISK"], bg=COBALT, fg=BUTTER, accent=BUTTER, label_fg=INK,
+         art=art, css=css, tag_fill=BUTTER, tag_fg=COBALT)
 
     # Remembr: chat that recalls memory
     def bubble(x, y, w, text, fill, fg, cls):
         return (f'<g class="{cls}"><rect x="{x}" y="{y}" width="{w}" height="40" rx="20" fill="{fill}" stroke="{INK}" stroke-width="2"/>'
                 + SANS.text(text, 15, x + 18, y + 26, fill=fg) + "</g>")
-    art = bubble(262, 40, 340, "what did I say about the auth bug?", "#fff", INK, "m1")
+    art = bubble(262, 40, 340, "what did I say about the auth bug?", BUTTER, INK, "m1")
     art += (f'<g class="m2"><rect x="36" y="92" width="250" height="86" rx="14" fill="{BUTTER}" stroke="{INK}" stroke-width="2"/>'
             + COND.text("RECALLED 3 MEMORIES", 12, 52, 114, tracking=.08, fill=INK)
             + "".join(f'<rect x="52" y="{126 + k*16}" width="{[200, 150, 176][k]}" height="9" rx="4" fill="{INK}" opacity="{[.7, .45, .3][k]}"/>' for k in range(3))
             + "</g>")
-    art += bubble(176, 192, 426, "Last Tuesday: token refresh fails after logout.", TOMATO, "#fff", "m3")
+    art += bubble(176, 192, 426, "Last Tuesday: token refresh fails after logout.", TOMATO, BUTTER, "m3")
     css = """
 .m1,.m2,.m3{opacity:0;animation:c1 7s cubic-bezier(.34,1.56,.64,1) infinite}
 .m2{animation-name:c2}.m3{animation-name:c3}
@@ -469,14 +468,14 @@ def cards():
 """
     card("remembr", num="04", kind="AI INFRA", title="REMEMBR",
          desc=["A memory layer for LLM apps. It stores what was said", "and pulls the right context back with semantic search."],
-         tags=["NEXT.JS", "TYPESCRIPT", "CHROMADB", "FIREBASE"], bg=TOMATO_SOFT, fg=INK, accent=TOMATO, label_fg="#fff",
-         art=art, css=css, tag_fill=INK, tag_fg="#fff")
+         tags=["NEXT.JS", "TYPESCRIPT", "CHROMADB", "FIREBASE"], bg=AMBER, fg=INK, accent=TOMATO, label_fg=BUTTER,
+         art=art, css=css, tag_fill=INK, tag_fg=BUTTER)
 
 
 # ---------------------------------------------------------------- BARECALL (featured, full width)
 def barecall():
     W, H = 1280, 420
-    CREAM = "#fdf6e3"
+    CREAM = BUTTER
 
     def person(skin, hair, shirt, long):
         o = f'stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
@@ -488,7 +487,7 @@ def barecall():
                 f'<path d="M-9 21 Q0 32 9 21" fill="none" {o}/>')
 
     def phone(x, y, rot, screen, who, k):
-        return (f'<g transform="translate({x},{y}) rotate({rot})"><g class="ring{k}"><g filter="url(#sh)"><rect x="-66" y="-108" width="132" height="216" rx="24" fill="#fff"/></g>'
+        return (f'<g transform="translate({x},{y}) rotate({rot})"><g class="ring{k}"><g filter="url(#sh)"><rect x="-66" y="-108" width="132" height="216" rx="24" fill="{BUTTER}"/></g>'
                 f'<rect x="-59" y="-101" width="118" height="202" rx="19" fill="{INK}"/><clipPath id="scr{k}"><rect x="-49" y="-88" width="98" height="176" rx="11"/></clipPath>'
                 f'<g clip-path="url(#scr{k})"><rect x="-49" y="-88" width="98" height="176" fill="{screen}"/>{who}</g></g></g>')
 
@@ -513,10 +512,10 @@ def barecall():
         p, w = pill(x, 350, tg, INK, CREAM, size=13)
         body.append(f'<g class="pop" style="--d:{0.4 + i * 0.08:.2f}s">{p}</g>')
         x += w + 9
-    body += [cable(direct, "#fff", "sd"), f'<g class="sr">{wall}</g>', cable(relay, BUTTER, "sr"),
+    body += [cable(direct, BUTTER, "sd"), f'<g class="sr">{wall}</g>', cable(relay, BUTTER, "sr"),
              phone(742, 236, -6, BUTTER, person("#c98a5b", "#2a1a12", COBALT, False), 1),
              phone(1170, 236, 6, "#bfe3ff", person("#e0a878", "#5b2415", BUTTER, True), 2),
-             chip(200, "DIRECT, ENCRYPTED", "#fff", "sd"), chip(86, "TURN RELAY", "#fff", "sr")]
+             chip(200, "DIRECT, ENCRYPTED", BUTTER, "sd"), chip(86, "TURN RELAY", BUTTER, "sr")]
     css = """
 .sd{animation:sd 9s ease-in-out infinite}.sr{animation:sr 9s ease-in-out infinite}
 @keyframes sd{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}
@@ -532,20 +531,20 @@ def barecall():
 # ---------------------------------------------------------------- PR RECEIPTS
 def receipts():
     W, H = 1280, 380
-    body = [COND.text("OPEN SOURCE  /  PULL REQUESTS", 15, 48, 60, tracking=0.08, fill=MUTED),
-            ANTON.text("RECEIPTS,", 64, 48, 134, fill=INK), ANTON.text("NOT CLAIMS.", 64, 48, 200, fill=TOMATO)]
+    body = [COND.text("OPEN SOURCE  /  PULL REQUESTS", 15, 48, 60, tracking=0.08, fill=INK),
+            ANTON.text("RECEIPTS,", 64, 48, 134, fill=INK), ANTON.text("NOT CLAIMS.", 64, 48, 200, fill=TOMATO_DEEP)]
     stickers = [
-        (COBALT, "OWASP NEST * BACKEND FIX * MERGED * ", "#5924", "MERGED", "#fff", -8),
-        (TOMATO, "ROCKET.CHAT * THREAD CRASH FIX * ", "#1467", "IN REVIEW", "#fff", 6),
-        (BUTTER, "ONE DATE DIVIDER PER DAY * ", "#1468", "IN REVIEW", INK, -5),
-        (INK, "MODALS KEEP TYPED INPUT * ", "#1472", "IN REVIEW", BUTTER, 9),
+        (TOMATO_DEEP, "OWASP NEST * BACKEND FIX * MERGED * ", "#5924", "MERGED", BUTTER, -8),
+        (COBALT, "ROCKET.CHAT * THREAD CRASH FIX * ", "#1467", "IN REVIEW", BUTTER, 6),
+        (INK, "ONE DATE DIVIDER PER DAY * ", "#1468", "IN REVIEW", BUTTER, -5),
+        (TOMATO_DEEP, "MODALS KEEP TYPED INPUT * ", "#1472", "IN REVIEW", BUTTER, 9),
     ]
     for i, (fill, ring, big, small, fg, rot) in enumerate(stickers):
-        body.append(place(560 + i * 185, 190 + (20 if i % 2 else -20), rot, circle_sticker(80, fill, ring, big, small, fg=fg, big_size=40), d=0.2 + i * 0.18))
-    body.append(f'<g class="up" style="--d:1s">{HAND.text("go on, open them.", 24, 48, 262, fill=INK2)}</g>')
-    body.append(f'<path class="draw" style="--len:360;--d:1.2s" d="M250 256 C320 300 400 296 452 240 M436 238 l18 0 l-2 18" fill="none" stroke="{TOMATO}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-    body.append(COND.text("+ REPORTED OWASP NEST #5909, A BROKEN NESTBOT LINK", 13, 48, 336, tracking=0.06, fill=MUTED))
-    (OUT / "receipts.svg").write_text(doc(W, H, "\n".join(body), dots=True))
+        body.append(place(560 + i * 185, 190 + (20 if i % 2 else -20), rot, circle_sticker(80, fill, ring, big, small, fg=fg, big_size=40, edge=INK), d=0.2 + i * 0.18))
+    body.append(f'<g class="up" style="--d:1s">{HAND.text("go on, open them.", 24, 48, 262, fill=INK)}</g>')
+    body.append(f'<path class="draw" style="--len:360;--d:1.2s" d="M250 256 C320 300 400 296 452 240 M436 238 l18 0 l-2 18" fill="none" stroke="{TOMATO_DEEP}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    body.append(COND.text("+ REPORTED OWASP NEST #5909, A BROKEN NESTBOT LINK", 13, 48, 336, tracking=0.06, fill=INK))
+    (OUT / "receipts.svg").write_text(doc(W, H, "\n".join(body), bg=BUTTER))
 
 
 # ---------------------------------------------------------------- STACK TAPES
@@ -556,8 +555,8 @@ def stack():
         ("PYTHON", "PYTORCH", "LLM APIS", "RAG", "CHROMADB", "EMBEDDINGS", "REMOTION", "C++"),
         ("NMAP", "BURP SUITE", "METASPLOIT", "OWASP ZAP", "SCAPY", "DOCKER", "LINUX", "GIT"),
     ]
-    styles = [(TOMATO, "#fff", -3, 104, 1), (COBALT, "#fff", 2.5, 186, -1), (INK, BUTTER, -1.5, 268, 1)]
-    css, body = "", [COND.text("THE STACK", 15, 48, 50, tracking=0.08, fill=MUTED)]
+    styles = [(TOMATO, BUTTER, -3, 104, 1), (BUTTER, INK, 2.5, 186, -1), (INK, BUTTER, -1.5, 268, 1)]
+    css, body = "", [COND.text("THE STACK", 15, 48, 50, tracking=0.08, fill=BUTTER)]
     for k, (words, (bg, fg, rot, y, dirn)) in enumerate(zip(rows, styles)):
         seq, x = [], 0
         for _ in range(3):
@@ -573,14 +572,14 @@ def stack():
         body.append(f'<g transform="translate({W/2},{y}) rotate({rot})">'
                     f'<rect x="-900" y="-28" width="1800" height="56" fill="{bg}" stroke="{INK}" stroke-width="3"/>'
                     f'<g transform="translate(-900,0)"><g class="t{k}">{"".join(seq)}</g></g></g>')
-    (OUT / "stack.svg").write_text(doc(W, H, "\n".join(body), css))
+    (OUT / "stack.svg").write_text(doc(W, H, "\n".join(body), css, bg=COBALT))
 
 
 # ---------------------------------------------------------------- SECURITY LAB
 def seclab():
     W, H = 1280, 380
     body = [COND.text("BUG BOUNTY HUNTER  /  2 YEARS", 15, 48, 60, tracking=0.08, fill="#8a8178"),
-            ANTON.text("I BREAK THINGS", 64, 48, 136, fill="#f6f1e8"),
+            ANTON.text("I BREAK THINGS", 64, 48, 136, fill=BUTTER),
             ANTON.text("ON PURPOSE.", 64, 48, 204, fill=TOMATO),
             SANS.text("2 years of bug bounty hunting, plus labs on my own network.", 17, 48, 248, fill="#b9b0a5"),
             SANS.text("Reported what I found. Broke nothing that wasn't mine.", 17, 48, 274, fill="#b9b0a5")]
@@ -592,7 +591,7 @@ def seclab():
     ]
     t, y, lx = 0.5, 80, 600
     for i, (c, o) in enumerate(lines):
-        s, e = typed(f"s{i}", lx + 18, y, c, 15, "#f6f1e8", t)
+        s, e = typed(f"s{i}", lx + 18, y, c, 15, BUTTER, t)
         body.append(MONO.text("$", 15, lx, y, fill=GREEN) + s)
         body.append(f'<g class="out" style="--d:{e+0.15:.2f}s">{MONO.text(o, 13, lx + 18, y + 24, fill="#8a8178")}</g>')
         t, y = e + 0.6, y + 66
@@ -608,17 +607,17 @@ def seclab():
 # ---------------------------------------------------------------- PORTFOLIO BUTTON
 def portfolio():
     W, H = 1280, 320
-    body = [COND.text("THE FULL THING LIVES HERE", 15, 48, 60, tracking=0.08, fill=MUTED),
-            ANTON.text("SEE THE PORTFOLIO", 80, 48, 152, fill=INK)]
-    btn = (f'<g filter="url(#sh)"><rect x="-4" y="2" width="588" height="92" rx="46" fill="#fff"/></g>'
-           f'<rect y="8" width="580" height="80" rx="40" fill="{TOMATO_DEEP}" stroke="{INK}" stroke-width="3"/>'
-           f'<g class="press"><rect width="580" height="80" rx="40" fill="{TOMATO}" stroke="{INK}" stroke-width="3"/>'
-           + COND.text("JAIVANSH-PORTFOLIO.VERCEL.APP", 22, 36, 49, tracking=0.04, fill="#fff")
-           + f'<g class="nudge"><path d="M512 40 h-28 m14 -14 l14 14 l-14 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+    body = [COND.text("THE FULL THING LIVES HERE", 15, 48, 60, tracking=0.08, fill=INK),
+            ANTON.text("SEE THE PORTFOLIO", 80, 48, 152, fill=BUTTER)]
+    btn = (f'<g filter="url(#sh)"><rect x="-4" y="2" width="588" height="92" rx="46" fill="{BUTTER}"/></g>'
+           f'<rect y="8" width="580" height="80" rx="40" fill="#000" stroke="{INK}" stroke-width="3"/>'
+           f'<g class="press"><rect width="580" height="80" rx="40" fill="{INK}" stroke="{INK}" stroke-width="3"/>'
+           + COND.text("JAIVANSH-PORTFOLIO.VERCEL.APP", 22, 36, 49, tracking=0.04, fill=BUTTER)
+           + f'<g class="nudge"><path d="M512 40 h-28 m14 -14 l14 14 l-14 14" fill="none" stroke="{BUTTER}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
     body.append(place(48, 196, 0, btn, cls="pop", d=0.3))
-    body.append(f'<g class="up" style="--d:.8s">{HAND.text("tap it, it is a real link.", 22, 670, 246, fill=INK2)}</g>')
+    body.append(f'<g class="up" style="--d:.8s">{HAND.text("tap it, it is a real link.", 22, 670, 246, fill=INK)}</g>')
     burst = (f'<path d="{star_path(12, 80, 64)}" fill="{COBALT}" stroke="{INK}" stroke-width="3"/>'
-             + ANTON.text("HIRE", 26, 0, -4, anchor="middle", fill="#fff") + ANTON.text("ME", 26, 0, 24, anchor="middle", fill=BUTTER))
+             + ANTON.text("HIRE", 26, 0, -4, anchor="middle", fill=BUTTER) + ANTON.text("ME", 26, 0, 24, anchor="middle", fill=BUTTER))
     body.append(place(1120, 170, 10, f'<g class="wig">{burst}</g>', d=0.6))
     css = """
 .press{animation:press 2.8s ease-in-out infinite}
@@ -626,23 +625,23 @@ def portfolio():
 .nudge{animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(8px)}}
 """
-    (OUT / "portfolio.svg").write_text(doc(W, H, "\n".join(body), css, dots=True))
+    (OUT / "portfolio.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
 
 
 # ---------------------------------------------------------------- LINK STICKERS
 def link_stickers():
     """Three die-cut sticker buttons (Portfolio / LinkedIn / Email), one SVG each so each can link."""
     W, H = 300, 120
-    globe = (f'<circle r="15" fill="none" stroke="#fff" stroke-width="3"/>'
-             f'<ellipse rx="6.5" ry="15" fill="none" stroke="#fff" stroke-width="2.5"/>'
-             f'<path d="M-15 0 H15 M-12 -8 H12 M-12 8 H12" stroke="#fff" stroke-width="2.2"/>')
-    inbox = (f'<rect x="-16" y="-16" width="32" height="32" rx="6" fill="#fff"/>'
+    globe = (f'<circle r="15" fill="none" stroke="{BUTTER}" stroke-width="3"/>'
+             f'<ellipse rx="6.5" ry="15" fill="none" stroke="{BUTTER}" stroke-width="2.5"/>'
+             f'<path d="M-15 0 H15 M-12 -8 H12 M-12 8 H12" stroke="{BUTTER}" stroke-width="2.2"/>')
+    inbox = (f'<rect x="-16" y="-16" width="32" height="32" rx="6" fill="{BUTTER}"/>'
              f'<rect x="-10" y="-3" width="5" height="13" fill="{COBALT}"/><circle cx="-7.5" cy="-8.5" r="3" fill="{COBALT}"/>'
              f'<path d="M0 -3 h4.6 v2 c1.2 -1.8 3 -2.6 5 -2.6 c3.6 0 4.4 2.4 4.4 5.6 v8 h-5 v-7 c0 -1.6 -.4 -2.8 -2 -2.8 c-1.8 0 -2.4 1.3 -2.4 3 v6.8 h-4.6Z" fill="{COBALT}"/>')
-    env = (f'<rect x="-17" y="-12" width="34" height="24" rx="3" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+    env = (f'<rect x="-17" y="-12" width="34" height="24" rx="3" fill="{BUTTER}" stroke="{INK}" stroke-width="2.5"/>'
            f'<path d="M-15 -10 L0 2 L15 -10" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>')
-    items = [("portfolio", "PORTFOLIO", TOMATO, "#fff", globe, -3, "spinslow"),
-             ("linkedin", "LINKEDIN", COBALT, "#fff", inbox, 2, "bob"),
+    items = [("portfolio", "PORTFOLIO", TOMATO, BUTTER, globe, -3, "spinslow"),
+             ("linkedin", "LINKEDIN", COBALT, BUTTER, inbox, 2, "bob"),
              ("email", "EMAIL", BUTTER, INK, env, -2, "wig")]
     css = BASE_CSS + """
 .spinslow{animation:spin 8s linear infinite}
@@ -655,7 +654,7 @@ def link_stickers():
         bw = lw + 136
         W = int(bw + 44)
         x0 = (W - bw) / 2
-        body = (f'<g filter="url(#sh)"><rect x="{ntos(x0-6)}" y="18" width="{ntos(bw+12)}" height="84" rx="42" fill="#fff"/></g>'
+        body = (f'<g filter="url(#sh)"><rect x="{ntos(x0-6)}" y="18" width="{ntos(bw+12)}" height="84" rx="42" fill="{BUTTER}"/></g>'
                 f'<rect x="{ntos(x0)}" y="24" width="{ntos(bw)}" height="72" rx="36" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
                 f'<g transform="translate({ntos(x0+44)},60)"><g class="{icls}">{icon}</g></g>'
                 + ANTON.text(label, 34, x0 + 80, 74, tracking=0.03, fill=fg)
@@ -667,6 +666,7 @@ def link_stickers():
 
 
 if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.svg"):
         old.unlink()
     hero()
