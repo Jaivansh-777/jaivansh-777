@@ -10,6 +10,10 @@
 
 <br>
 
+<a href="https://github.com/Jaivansh-777/barecall">
+  <img src="assets/card-barecall.svg" width="100%" alt="Barecall: self-hosted voice and video calling. Signaling, TURN relay and browser SDK with zero npm dependencies">
+</a>
+
 <table>
   <tr>
     <td width="50%"><a href="https://github.com/Jaivansh-777/VEXOR"><img src="assets/card-vexor.svg" width="100%" alt="VEXOR: a 62M-parameter language model written and trained from scratch"></a></td>

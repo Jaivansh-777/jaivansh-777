@@ -451,6 +451,62 @@ def cards():
          art=art, css=css, tag_fill=INK, tag_fg="#fff")
 
 
+# ---------------------------------------------------------------- BARECALL (featured, full width)
+def barecall():
+    W, H = 1280, 420
+    CREAM = "#fdf6e3"
+
+    def person(skin, hair, shirt, long):
+        o = f'stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+        back = f'<path d="M-31 2 Q-36 48 -24 52 L24 52 Q36 48 31 2z" fill="{hair}" {o}/>' if long else ""
+        fringe = ("M-28 6 Q-26 -24 0 -24 Q26 -24 28 6 Q8 2 -2 -10 Q-10 4 -28 6z" if long
+                  else "M-28 4 Q-32 -26 2 -25 Q32 -24 28 4 Q20 -8 6 -8 Q-14 -6 -28 4z")
+        return (f'<path d="M-38 84 Q-36 40 0 40 Q36 40 38 84z" fill="{shirt}" {o}/>{back}<circle cy="10" r="27" fill="{skin}" {o}/>'
+                f'<path d="{fringe}" fill="{hair}" {o}/><circle cx="-10" cy="12" r="3.5" fill="{INK}"/><circle cx="10" cy="12" r="3.5" fill="{INK}"/>'
+                f'<path d="M-9 21 Q0 32 9 21" fill="none" {o}/>')
+
+    def phone(x, y, rot, screen, who, k):
+        return (f'<g transform="translate({x},{y}) rotate({rot})"><g class="ring{k}"><g filter="url(#sh)"><rect x="-66" y="-108" width="132" height="216" rx="24" fill="#fff"/></g>'
+                f'<rect x="-59" y="-101" width="118" height="202" rx="19" fill="{INK}"/><clipPath id="scr{k}"><rect x="-49" y="-88" width="98" height="176" rx="11"/></clipPath>'
+                f'<g clip-path="url(#scr{k})"><rect x="-49" y="-88" width="98" height="176" fill="{screen}"/>{who}</g></g></g>')
+
+    def cable(d, color, cls):
+        return (f'<g class="{cls}"><path d="{d}" fill="none" stroke="{INK}" stroke-width="22" stroke-linecap="round"/>'
+                f'<path d="{d}" fill="none" stroke="{color}" stroke-width="13" stroke-linecap="round"/>'
+                f'<path class="flow" d="{d}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 27"/></g>')
+
+    wall = "".join(f'<rect x="{x}" y="{202 + r * 26}" width="{w}" height="26" fill="#e88a5c" stroke="{INK}" stroke-width="4"/>'
+                   for r in range(6) for x, w in ([(918, 38), (956, 38)] if r % 2 == 0 else [(918, 24), (942, 52)]))
+    direct, relay = "M800 268 C870 312 990 224 1112 268", "M790 176 C830 92 880 86 956 86 S1082 92 1122 176"
+    chip = lambda y, text, fill, cls: (lambda w: f'<g class="{cls}"><rect x="{ntos(956 - w / 2)}" y="{y - 20}" width="{ntos(w)}" height="38" rx="10" fill="{fill}" stroke="{INK}" stroke-width="3.5"/>'
+                                       + COND.text(text, 16, 956, y + 5, anchor="middle", tracking=.06, fill=INK) + "</g>")(COND.width(text, 16, .06) + 32)
+    lab = "NEW  /  REAL-TIME"
+    lw = COND.width(lab, 15, 0.08) + 32
+    body = [place(48, 40, -3, f'<rect width="{ntos(lw)}" height="34" rx="7" fill="{INK}"/>' + COND.text(lab, 15, 16, 23, tracking=0.08, fill=BUTTER), cls="pop", d=0.1),
+            f'<g class="up" style="--d:.15s">{ANTON.text("BARECALL", 138, 46, 228, fill=INK)}</g>',
+            SANS.text("Voice and video calling you host yourself.", 21, 50, 272, fill=INK),
+            SANS.text("I built the signaling, the TURN relay and the SDK.", 21, 50, 300, fill=INK)]
+    x = 48
+    for i, tg in enumerate(["NODE.JS", "WEBRTC", "STUN / TURN", "WEBSOCKET", "0 NPM DEPENDENCIES"]):
+        p, w = pill(x, 350, tg, INK, CREAM, size=13)
+        body.append(f'<g class="pop" style="--d:{0.4 + i * 0.08:.2f}s">{p}</g>')
+        x += w + 9
+    body += [cable(direct, "#fff", "sd"), f'<g class="sr">{wall}</g>', cable(relay, BUTTER, "sr"),
+             phone(742, 236, -6, BUTTER, person("#c98a5b", "#2a1a12", COBALT, False), 1),
+             phone(1170, 236, 6, "#bfe3ff", person("#e0a878", "#5b2415", BUTTER, True), 2),
+             chip(200, "DIRECT, ENCRYPTED", "#fff", "sd"), chip(86, "TURN RELAY", "#fff", "sr")]
+    css = """
+.sd{animation:sd 9s ease-in-out infinite}.sr{animation:sr 9s ease-in-out infinite}
+@keyframes sd{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}
+@keyframes sr{0%,46%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+.flow{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+.ring1,.ring2{animation:buzz 4.5s ease-in-out infinite}.ring2{animation-delay:.25s}
+@keyframes buzz{0%,14%,100%{transform:none}2%,6%,10%{transform:rotate(-3deg)}4%,8%,12%{transform:rotate(3deg)}}
+"""
+    (OUT / "card-barecall.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
+
+
 # ---------------------------------------------------------------- PR RECEIPTS
 def receipts():
     W, H = 1280, 380
@@ -593,6 +649,7 @@ if __name__ == "__main__":
         old.unlink()
     hero()
     cards()
+    barecall()
     receipts()
     stack()
     seclab()
