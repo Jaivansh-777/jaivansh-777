@@ -10,6 +10,10 @@
 
 <br>
 
+<a href="https://github.com/Jaivansh-777/easydb">
+  <img src="assets/pop/card-easydb.svg" width="100%" alt="EasyDB: a database server written from scratch in Rust, with its own storage engine and plain-English queries. Release candidate">
+</a>
+
 <a href="https://github.com/Jaivansh-777/barecall">
   <img src="assets/pop/card-barecall.svg" width="100%" alt="Barecall: self-hosted voice and video calling. Signaling, TURN relay and browser SDK with zero npm dependencies">
 </a>
@@ -35,7 +39,7 @@
   <a href="https://github.com/OWASP/Nest/issues/5909">#5909</a>
 </p>
 
-<img src="assets/pop/stack.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Python, PyTorch, LLM APIs, RAG, ChromaDB, Docker, Nmap, Burp Suite">
+<img src="assets/pop/stack-v2.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Python, Rust, PyTorch, LLM APIs, RAG, ChromaDB, Docker, Nmap, Burp Suite">
 
 <img src="assets/pop/seclab.svg" width="100%" alt="Bug bounty hunter, 2 years. Security lab: Bettercap MITM lab on my own network, Scapy firewall, JS bundle recon, HackerOne report rated 9.3">
 

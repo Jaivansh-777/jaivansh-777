@@ -528,6 +528,57 @@ def barecall():
     (OUT / "card-barecall.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
 
 
+# ---------------------------------------------------------------- EASYDB
+def easydb():
+    W, H = 1280, 420
+    SKY = "#bfe3ff"
+    cx = 1086
+
+    def plate(y, fill, art):
+        hw, hh, t = 128, 56, 14
+        return (f'<path d="M{cx-hw} {y} L{cx} {y+hh} L{cx} {y+hh+t} L{cx-hw} {y+t}z" fill="#e0b93f" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+                f'<path d="M{cx+hw} {y} L{cx} {y+hh} L{cx} {y+hh+t} L{cx+hw} {y+t}z" fill="#c79a2c" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+                f'<path d="M{cx} {y-hh} L{cx+hw} {y} L{cx} {y+hh} L{cx-hw} {y}z" fill="{fill}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+                f'<g transform="matrix(.64 .28 -.64 .28 {cx} {y-hh})">{art}</g>')
+
+    o = f'stroke="{INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
+    r = lambda x, y, w, h, f: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{f}" {o}/>'
+    http = r(34, 40, 132, 48, TOMATO) + r(34, 112, 132, 48, SKY)
+    query = r(24, 26, 56, 52, SKY) + r(24, 122, 56, 52, SKY) + f'<path d="M80 52 H104 V100 H122 M80 148 H104 V100" fill="none" {o}/>' + r(122, 66, 56, 68, TOMATO)
+    tree = (f'<path d="M100 52 V74 M50 98 V74 H150 V98 M50 126 V146 M150 126 V146" fill="none" {o}/>'
+            + r(72, 24, 56, 28, TOMATO) + "".join(r(x, 98, 56, 28, SKY) for x in (22, 122)) + "".join(r(x, 146, 32, 28, BUTTER) for x in (14, 54, 114, 154)))
+    pages = "".join(r(22 + c * 41, 22 + q * 41, 32, 32, TOMATO if (q * 3 + c * 5) % 7 in (0, 4) else SKY) for q in range(4) for c in range(4))
+    names = ["HTTP API", "QUERIES", "B+ TREES", "PAGES + LOG"]
+    ys = [92, 168, 244, 320]
+    stack = "".join(f'<g class="fl" style="--d:{-i * .35:.2f}s">{plate(ys[i], BUTTER, a)}</g>' for i, a in reversed(list(enumerate((http, query, tree, pages)))))
+    labels = ""
+    for i, n in enumerate(names):
+        w = COND.width(n, 15, .06) + 24
+        x = 922 - w
+        labels += (f'<path d="M922 {ys[i]} H{cx-134}" stroke="{BUTTER}" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>'
+                   f'<rect x="{ntos(x)}" y="{ys[i]-17}" width="{ntos(w)}" height="34" rx="9" fill="{BUTTER}" stroke="{INK}" stroke-width="3"/>'
+                   + COND.text(n, 15, x + 12, ys[i] + 5, tracking=.06, fill=INK))
+    lab = "NEW  /  DATABASE"
+    lw = COND.width(lab, 15, 0.08) + 32
+    q1, _ = typed("edb", 78, 334, "find customers where age is greater than 18", 19, BUTTER, 0.8, per=0.05)
+    body = [place(48, 34, -3, f'<rect width="{ntos(lw)}" height="34" rx="7" fill="{INK}"/>' + COND.text(lab, 15, 16, 23, tracking=0.08, fill=BUTTER), cls="pop", d=0.1),
+            f'<g class="up" style="--d:.15s">{ANTON.text("EASYDB", 138, 46, 212, fill=BUTTER)}</g>',
+            SANS.text("A database server I wrote from scratch in Rust.", 21, 50, 252, fill=BUTTER),
+            SANS.text("My own storage engine. You query it in plain English.", 21, 50, 280, fill=BUTTER),
+            f'<rect x="48" y="304" width="{ntos(MONO.width("find customers where age is greater than 18", 19) + 62)}" height="46" rx="11" fill="{INK}"/>' + MONO.text(">", 19, 62, 334, fill=TOMATO) + q1]
+    x = 48
+    for i, tg in enumerate(["RUST", "B+ TREES", "WRITE-AHEAD LOG", "CRASH RECOVERY", "RELEASE CANDIDATE"]):
+        p, w = pill(x, 368, tg, BUTTER, INK, size=13)
+        body.append(f'<g class="pop" style="--d:{0.4 + i * 0.08:.2f}s">{p}</g>')
+        x += w + 9
+    body += [labels, stack]
+    css = """
+.fl{animation:fl 4.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fl{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+"""
+    (OUT / "card-easydb.svg").write_text(doc(W, H, "\n".join(body), css, bg=COBALT))
+
+
 # ---------------------------------------------------------------- PR RECEIPTS
 def receipts():
     W, H = 1280, 380
@@ -552,7 +603,7 @@ def stack():
     W, H = 1280, 336
     rows = [
         ("TYPESCRIPT", "REACT", "NEXT.JS", "NODE.JS", "EXPRESS", "TAILWIND", "POSTGRESQL", "FIREBASE"),
-        ("PYTHON", "PYTORCH", "LLM APIS", "RAG", "CHROMADB", "EMBEDDINGS", "REMOTION", "C++"),
+        ("PYTHON", "RUST", "PYTORCH", "LLM APIS", "RAG", "CHROMADB", "EMBEDDINGS", "REMOTION", "C++"),
         ("NMAP", "BURP SUITE", "METASPLOIT", "OWASP ZAP", "SCAPY", "DOCKER", "LINUX", "GIT"),
     ]
     styles = [(TOMATO, BUTTER, -3, 104, 1), (BUTTER, INK, 2.5, 186, -1), (INK, BUTTER, -1.5, 268, 1)]
@@ -572,7 +623,7 @@ def stack():
         body.append(f'<g transform="translate({W/2},{y}) rotate({rot})">'
                     f'<rect x="-900" y="-28" width="1800" height="56" fill="{bg}" stroke="{INK}" stroke-width="3"/>'
                     f'<g transform="translate(-900,0)"><g class="t{k}">{"".join(seq)}</g></g></g>')
-    (OUT / "stack.svg").write_text(doc(W, H, "\n".join(body), css, bg=COBALT))
+    (OUT / "stack-v2.svg").write_text(doc(W, H, "\n".join(body), css, bg=COBALT))
 
 
 # ---------------------------------------------------------------- SECURITY LAB
@@ -671,6 +722,7 @@ if __name__ == "__main__":
         old.unlink()
     hero()
     cards()
+    easydb()
     barecall()
     receipts()
     stack()
