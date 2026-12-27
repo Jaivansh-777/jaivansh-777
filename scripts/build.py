@@ -501,12 +501,12 @@ def barecall():
     direct, relay = "M800 268 C870 312 990 224 1112 268", "M790 176 C830 92 880 86 956 86 S1082 92 1122 176"
     chip = lambda y, text, fill, cls: (lambda w: f'<g class="{cls}"><rect x="{ntos(956 - w / 2)}" y="{y - 20}" width="{ntos(w)}" height="38" rx="10" fill="{fill}" stroke="{INK}" stroke-width="3.5"/>'
                                        + COND.text(text, 16, 956, y + 5, anchor="middle", tracking=.06, fill=INK) + "</g>")(COND.width(text, 16, .06) + 32)
-    lab = "NEW  /  REAL-TIME"
+    lab = "CUSTOM SDK  /  REAL-TIME"
     lw = COND.width(lab, 15, 0.08) + 32
     body = [place(48, 40, -3, f'<rect width="{ntos(lw)}" height="34" rx="7" fill="{INK}"/>' + COND.text(lab, 15, 16, 23, tracking=0.08, fill=BUTTER), cls="pop", d=0.1),
             f'<g class="up" style="--d:.15s">{ANTON.text("BARECALL", 138, 46, 228, fill=INK)}</g>',
-            SANS.text("Voice and video calling you host yourself.", 21, 50, 272, fill=INK),
-            SANS.text("I built the signaling, the TURN relay and the SDK.", 21, 50, 300, fill=INK)]
+            SANS.text("A custom SDK for voice and video calls.", 21, 50, 272, fill=INK),
+            SANS.text("Written from scratch, with its own TURN relay.", 21, 50, 300, fill=INK)]
     x = 48
     for i, tg in enumerate(["NODE.JS", "WEBRTC", "STUN / TURN", "WEBSOCKET", "0 NPM DEPENDENCIES"]):
         p, w = pill(x, 350, tg, INK, CREAM, size=13)
@@ -525,7 +525,7 @@ def barecall():
 .ring1,.ring2{animation:buzz 4.5s ease-in-out infinite}.ring2{animation-delay:.25s}
 @keyframes buzz{0%,14%,100%{transform:none}2%,6%,10%{transform:rotate(-3deg)}4%,8%,12%{transform:rotate(3deg)}}
 """
-    (OUT / "card-barecall.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
+    (OUT / "card-barecall-v2.svg").write_text(doc(W, H, "\n".join(body), css, bg=TOMATO))
 
 
 # ---------------------------------------------------------------- EASYDB

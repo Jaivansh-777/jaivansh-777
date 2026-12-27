@@ -15,7 +15,7 @@
 </a>
 
 <a href="https://github.com/Jaivansh-777/barecall">
-  <img src="assets/pop/card-barecall.svg" width="100%" alt="Barecall: self-hosted voice and video calling. Signaling, TURN relay and browser SDK with zero npm dependencies">
+  <img src="assets/pop/card-barecall-v2.svg" width="100%" alt="Barecall: a custom SDK for voice and video calls, written from scratch, with its own signaling server and TURN relay and zero npm dependencies">
 </a>
 
 <table>
